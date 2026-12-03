@@ -1,0 +1,3 @@
+config BR2_PACKAGE_LEDHAT_FB
+	bool "ledhat-fb"
+	depends on BR2_LINUX_KERNEL

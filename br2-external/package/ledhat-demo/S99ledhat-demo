@@ -1,0 +1,32 @@
+#!/bin/sh
+
+DAEMON="ledhat-demo"
+PIDFILE="/var/run/$DAEMON.pid"
+SCRIPT="/usr/share/ledhat-demo/ledhat_demo.py"
+
+start() {
+	printf 'Starting %s: ' "$DAEMON"
+	modprobe mygpio_output
+	[ -c /dev/mygpio_output ] || mknod /dev/mygpio_output c 340 0
+	start-stop-daemon -S -b -m -p "$PIDFILE" -x /usr/bin/python3 -- "$SCRIPT"
+	[ $? -eq 0 ] && echo "OK" || echo "FAIL"
+}
+
+stop() {
+	printf 'Stopping %s: ' "$DAEMON"
+	start-stop-daemon -K -p "$PIDFILE"
+	[ $? -eq 0 ] && echo "OK" || echo "FAIL"
+	rm -f "$PIDFILE"
+}
+
+case "$1" in
+	start|stop)
+		"$1";;
+	restart)
+		stop
+		sleep 1
+		start;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+esac

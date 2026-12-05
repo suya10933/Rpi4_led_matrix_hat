@@ -15,12 +15,5 @@ define LEDHAT_FB_INSTALL_IMAGES_CMDS
 		$(BINARIES_DIR)/rpi-firmware/overlays/ledhat.dtbo
 endef
 
-ifeq ($(BR2_PACKAGE_PYTHON3),y)
-define LEDHAT_FB_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 0755 $(@D)/examples/ledhat_demo.py \
-		$(TARGET_DIR)/usr/bin/ledhat_demo.py
-endef
-endif
-
 $(eval $(kernel-module))
 $(eval $(generic-package))
